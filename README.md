@@ -1,34 +1,73 @@
-# Centralized Exchange
+# Centralized Exchange (CEX)
 
-An experimental centralized exchange (CEX) built from scratch to understand exchange internals such as authentication, wallets, order books, matching engines, trade execution, and scalable backend architecture.
+An experimental centralized cryptocurrency exchange built from scratch to understand exchange internals such as wallets, order books, matching engines, trade execution, and scalable backend architecture.
+
+---
+
+## Project Structure
+
+```txt
+MainFolder/
+│
+├── client/     # Frontend application
+├── server/     # Exchange backend
+└── README.md
+```
+
+---
 
 ## Goals
 
-* Understand how centralized exchanges work
+* Learn exchange system design
 * Build a matching engine from scratch
-* Learn scalable backend system design
-* Explore trading system architecture
+* Understand order book mechanics
+* Learn scalable backend architecture
+* Explore real-time systems
+
+---
 
 ## Tech Stack
 
+### Backend
+
 * TypeScript
-* Bun js
-* Express
-* PostgreSQL
+* Node.js
+* Fastify / Express
+* PostgreSQL (Neon)
 * Prisma ORM
+* Redis
+* Docker
 
-##Backend Architecture
+### Frontend (Planned)
 
-Three-layer architecture:
+* Next.js
+* TypeScript
+* Tailwind CSS
 
+---
+
+## Backend Architecture
+
+The backend follows a three-layer architecture:
+
+```txt
 Controller → Service → Repository
+```
 
-Feature-based modular structure.
+Feature-based modular structure:
 
-##Frontend Architecture 
-Don't Decided Yet
+```txt
+server/src/
+│
+├── modules/
+├── core/
+├── middleware/
+└── shared/
+```
 
-## Current Progress (Backend)
+---
+
+## Current Progress
 
 ### Phase 1 — Foundation
 
@@ -57,6 +96,8 @@ Don't Decided Yet
 * [ ] WebSocket updates
 * [ ] Live orderbook
 
+---
 
-## Current Progress ( Frontend )
-Will Think about this.
+## Vision
+
+The goal of this project is to progressively build a functioning centralized exchange while understanding the engineering decisions behind real-world trading systems rather than simply cloning features.
