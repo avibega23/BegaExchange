@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id Int @id @default(autoincrement())
+
+  email    String @unique
+  password String
+
+  isEmailVerified Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  emailVerifications    EmailVerification[]
+  passwordResetRequests PasswordResetRequest[]
+  orders                Order[]
+}
+
+model Order {
+  id Int @id @default(autoincrement())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  orderSide OrderSide
+  orderType OrderType
+
+  marketId Int
+  market   Market @relation(fields: [marketId], references: [id])
+
+  price     Int?
+  qty       Int
+  filledQty Int  @default(0)
+
+  status OrderStatus @default(OPEN)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  buyFills  Fill[] @relation("BuyOrder")
+  sellFills Fill[] @relation("SellOrder")
+
+  @@index([marketId, orderSide, price])
+  @@index([userId])
+}
+
+model Market {
+  id Int @id @default(autoincrement())
+
+  symbol String  @unique
+  fills  Fill[]
+  orders Order[]
+}
+
+model Fill {
+  id Int @id @default(autoincrement())
+
+  marketId Int
+  market   Market @relation(fields: [marketId], references: [id])
+
+  price Int
+  qty   Int
+
+  buyOrderId  Int
+  buyOrder    Order @relation("BuyOrder", fields: [buyOrderId], references: [id])
+  sellOrderId Int
+  sellOrder   Order @relation("SellOrder", fields: [sellOrderId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([marketId, createdAt])
+}
+
+model EmailVerification {
+  id Int @id @default(autoincrement())
+
+  tokenHash String @unique
+
+  expiresAt DateTime
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model PasswordResetRequest {
+  id Int @id @default(autoincrement())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  tokenHash String @unique
+
+  expiresAt DateTime
+
+  attempts Int @default(0)
+
+  verified Boolean @default(false)
+
+  used Boolean @default(false)
+}
+
+enum OrderSide {
+  BUY
+  SELL
+}
+
+enum OrderType {
+  LIMIT
+  MARKET
+}
+
+enum OrderStatus {
+  OPEN
+  FILLED
+  PARTIALLY_FILLED
+  CANCELLED
+  REJECTED
+}
