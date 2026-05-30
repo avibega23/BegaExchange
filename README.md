@@ -1,6 +1,6 @@
-# Centralized Exchange Backend
+# Centralized Exchange
 
-An experimental centralized exchange (CEX) backend built from scratch to understand exchange internals such as authentication, wallets, order books, matching engines, trade execution, and scalable backend architecture.
+An experimental centralized exchange (CEX) built from scratch to understand exchange internals such as authentication, wallets, order books, matching engines, trade execution, and scalable backend architecture.
 
 ## Goals
 
@@ -12,14 +12,12 @@ An experimental centralized exchange (CEX) backend built from scratch to underst
 ## Tech Stack
 
 * TypeScript
-* Node.js
-* Fastify / Express
+* Bun js
+* Express
 * PostgreSQL
 * Prisma ORM
-* Redis
-* Docker
 
-## Architecture
+##Backend Architecture
 
 Three-layer architecture:
 
@@ -27,7 +25,10 @@ Controller → Service → Repository
 
 Feature-based modular structure.
 
-## Current Progress
+##Frontend Architecture 
+Don't Decided Yet
+
+## Current Progress (Backend)
 
 ### Phase 1 — Foundation
 
@@ -55,3 +56,7 @@ Feature-based modular structure.
 
 * [ ] WebSocket updates
 * [ ] Live orderbook
+
+
+## Current Progress ( Frontend )
+Will Think about this.
