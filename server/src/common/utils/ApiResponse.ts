@@ -6,7 +6,7 @@ export class ApiResponse<T = unknown> {
 
     constructor(
         statusCode : number,
-        message : "Something went wrong",
+        message = "Success",
         data ?: T
     )
     {
